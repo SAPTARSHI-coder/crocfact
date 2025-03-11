@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Crocodile Facts</title>
+    <style>
+        body {
+            background-color: #e0f7e9; /* Light green background */
+            font-family: Arial, sans-serif;
+            color: #2e7d32; /* Dark green text */
+            text-align: center;
+            padding: 20px;
+        }
+
+        .container {
+            max-width: 600px;
+            margin: 0 auto;
+        }
+
+        button {
+            background-color: #4caf50; /* Green button */
+            color: white;
+            padding: 10px 20px;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+            transition: background-color 0.3s ease;
+        }
+
+        button:hover {
+            background-color: #45a049; /* Darker green on hover */
+        }
+
+        .fact-display {
+            margin-top: 20px;
+            font-size: 1.2em;
+            transition: opacity 0.5s ease;
+        }
+
+        .icon {
+            width: 50px;
+            height: auto;
+            margin-top: 20px;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>Crocodile Facts</h1>
+        <button id="factButton">Show Random Fact</button>
+        <div id="factDisplay" class="fact-display"></div>
+        <button id="shareButton">Share on X</button>
+        <div class="icons">
+            <!-- Placeholder for crocodile icons/images -->
+            <img src="crocodile-icon.png" alt="Crocodile Icon" class="icon">
+        </div>
+    </div>
+    <script>
+        const facts = [
+            "Crocodiles have been around for about 200 million years, making them one of the oldest living species.",
+            "They can hold their breath underwater for up to an hour.",
+            "Crocodiles have a powerful bite, with some species having a bite force of over 3,000 pounds per square inch.",
+            "They can replace each of their 80 teeth up to 50 times in their lifetime.",
+            "Crocodiles are excellent swimmers and can reach speeds of up to 20 miles per hour in the water.",
+            "They have a special valve in their throat that allows them to open their mouths underwater without drowning.",
+            "Crocodiles can live up to 70 years in the wild.",
+            "They have a unique way of cooling down by opening their mouths, which is known as 'mouth gaping.'",
+            "Crocodiles communicate with each other through vocalizations, including growls, hisses, and roars.",
+            "They have a highly developed sense of smell, which helps them locate prey.",
+            "Crocodiles are known to use tools, such as sticks, to lure birds during nesting season.",
+            "They have a four-chambered heart, similar to birds and mammals, which is unique among reptiles.",
+            "Crocodiles can leap out of the water to catch prey, using their powerful tails to propel themselves.",
+            "They have a protective, armored skin made up of bony plates called osteoderms or scutes.",
+            "Crocodiles are found in tropical regions of Africa, Asia, the Americas, and Australia."
+        ];
+
+        document.getElementById('factButton').addEventListener('click', () => {
+            const randomIndex = Math.floor(Math.random() * facts.length);
+            const factDisplay = document.getElementById('factDisplay');
+            factDisplay.style.opacity = 0;
+            setTimeout(() => {
+                factDisplay.textContent = facts[randomIndex];
+                factDisplay.style.opacity = 1;
+            }, 300);
+        });
+
+        document.getElementById('shareButton').addEventListener('click', () => {
+            if (navigator.share) {
+                navigator.share({
+                    title: 'Crocodile Fact',
+                    text: document.getElementById('factDisplay').textContent,
+                    url: window.location.href
+                }).catch(console.error);
+            } else {
+                alert('Sharing is not supported on this browser.');
+            }
+        });
+    </script>
+</body>
+</html>
