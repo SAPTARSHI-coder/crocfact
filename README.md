@@ -1,4 +1,5 @@
 <div align="center">
+  <img src="animated-croc.svg" alt="Animated Crocodile Logo" width="150" />
   <h1>Crocodile Facts</h1>
   <p><strong>Live Demo: <a href="https://crocfact.vercel.app/">https://crocfact.vercel.app/</a></strong></p>
   

@@ -1,0 +1,44 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200" width="120" height="120">
+  <defs>
+    <linearGradient id="grad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" style="stop-color:#2ecc71;stop-opacity:1" />
+      <stop offset="100%" style="stop-color:#2c5364;stop-opacity:1" />
+    </linearGradient>
+    <linearGradient id="gradDark" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" style="stop-color:#27ae60;stop-opacity:1" />
+      <stop offset="100%" style="stop-color:#0f2027;stop-opacity:1" />
+    </linearGradient>
+  </defs>
+
+  <!-- Upper Jaw -->
+  <path d="M 20,100 Q 80,80 180,80 L 160,50 Q 120,40 80,50 Q 50,50 20,100 Z" fill="url(#grad)" />
+  
+  <!-- Eye -->
+  <circle cx="80" cy="65" r="12" fill="#fff" />
+  <circle cx="84" cy="65" r="6" fill="#0f2027" />
+  
+  <!-- Teeth (Upper) -->
+  <polygon points="100,85 105,95 110,84" fill="#fff" />
+  <polygon points="120,82 125,92 130,81" fill="#fff" />
+  <polygon points="140,81 145,90 150,80" fill="#fff" />
+
+  <!-- Lower Jaw (Animated Chomping) -->
+  <g>
+    <!-- Pivot point is near the back of the mouth (X: 30, Y: 95) -->
+    <animateTransform 
+      attributeName="transform" 
+      type="rotate" 
+      values="0 30 95; 15 30 95; 0 30 95" 
+      dur="1.2s" 
+      repeatCount="indefinite" 
+      calcMode="spline"
+      keySplines="0.4 0 0.2 1; 0.4 0 0.2 1" />
+      
+    <path d="M 20,100 Q 80,110 170,110 L 150,130 Q 100,140 20,100 Z" fill="url(#gradDark)" />
+    
+    <!-- Teeth (Lower) -->
+    <polygon points="110,113 115,103 120,114" fill="#fff" />
+    <polygon points="130,112 135,102 140,112" fill="#fff" />
+    <polygon points="150,111 155,102 160,111" fill="#fff" />
+  </g>
+</svg>
