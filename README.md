@@ -41,3 +41,6 @@ To run this project locally in a development environment:
    cd crocfact
    ```
 3. Open `index.html` in your preferred modern web browser. The application initializes immediately within the browser, with no local server environment or package installation required.
+
+## 📄 License
+This project is licensed under the [MIT License](LICENSE).
