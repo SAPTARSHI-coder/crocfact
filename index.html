@@ -3,97 +3,287 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <!-- SEO and Open Graph Meta Tags -->
+    <meta name="description" content="Learn fascinating facts about crocodiles with this interactive app.">
+    <meta property="og:title" content="Crocodile Facts">
+    <meta property="og:description" content="Discover amazing and fun facts about crocodiles!">
+    <meta property="og:image" content="crocodile-icon.png">
     <title>Crocodile Facts</title>
+    
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;600;700&display=swap" rel="stylesheet">
+    
     <style>
+        :root {
+            --primary-color: #2ecc71; /* Neon green */
+            --primary-hover: #27ae60;
+            --bg-gradient-start: #0f2027; /* Dark emerald/slate */
+            --bg-gradient-mid: #203a43;
+            --bg-gradient-end: #2c5364;
+            --text-color: #f0fdf4;
+            --card-bg: rgba(255, 255, 255, 0.05);
+            --card-border: rgba(255, 255, 255, 0.1);
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
         body {
-            background-color: #e0f7e9; /* Light green background */
-            font-family: Arial, sans-serif;
-            color: #2e7d32; /* Dark green text */
-            text-align: center;
+            background: linear-gradient(135deg, var(--bg-gradient-start), var(--bg-gradient-mid), var(--bg-gradient-end));
+            background-size: 400% 400%;
+            animation: gradientBG 15s ease infinite;
+            font-family: 'Outfit', sans-serif;
+            color: var(--text-color);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            min-height: 100vh;
             padding: 20px;
         }
 
+        @keyframes gradientBG {
+            0% { background-position: 0% 50%; }
+            50% { background-position: 100% 50%; }
+            100% { background-position: 0% 50%; }
+        }
+
         .container {
-            max-width: 600px;
-            margin: 0 auto;
+            background: var(--card-bg);
+            backdrop-filter: blur(16px);
+            -webkit-backdrop-filter: blur(16px);
+            border: 1px solid var(--card-border);
+            border-radius: 24px;
+            padding: 40px;
+            max-width: 500px;
+            width: 100%;
+            text-align: center;
+            box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.5);
+            animation: fadeIn 1s ease-out;
         }
 
-        button {
-            background-color: #4caf50; /* Green button */
-            color: white;
-            padding: 10px 20px;
-            border: none;
-            border-radius: 5px;
-            cursor: pointer;
-            transition: background-color 0.3s ease;
-        }
-
-        button:hover {
-            background-color: #45a049; /* Darker green on hover */
-        }
-
-        .fact-display {
-            margin-top: 20px;
-            font-size: 1.2em;
-            transition: opacity 0.5s ease;
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
         }
 
         .icon {
-            width: 50px;
-            height: auto;
-            margin-top: 20px;
+            width: 120px;
+            height: 120px;
+            object-fit: contain;
+            margin-bottom: 20px;
+            border-radius: 50%;
+            background: rgba(0,0,0,0.2);
+            padding: 10px;
+            box-shadow: 0 0 20px rgba(46, 204, 113, 0.2);
+            transition: transform 0.3s ease;
+        }
+        
+        .icon:hover {
+            transform: scale(1.05) rotate(5deg);
+        }
+
+        h1 {
+            font-size: 2.2rem;
+            font-weight: 700;
+            margin-bottom: 24px;
+            background: linear-gradient(to right, #a8ff78, #78ffd6);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            letter-spacing: -0.5px;
+        }
+
+        .fact-card {
+            background: rgba(0, 0, 0, 0.2);
+            border-radius: 16px;
+            padding: 24px;
+            min-height: 120px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-bottom: 30px;
+            border: 1px solid rgba(255,255,255,0.05);
+        }
+
+        .fact-display {
+            font-size: 1.25rem;
+            line-height: 1.6;
+            font-weight: 400;
+            opacity: 1;
+            transition: opacity 0.4s ease, transform 0.4s ease;
+        }
+        
+        .fact-display.fade-out {
+            opacity: 0;
+            transform: scale(0.95);
+        }
+
+        .buttons {
+            display: flex;
+            gap: 16px;
+            flex-direction: column;
+        }
+
+        @media (min-width: 480px) {
+            .buttons {
+                flex-direction: row;
+            }
+        }
+
+        .btn {
+            flex: 1;
+            padding: 14px 24px;
+            font-size: 1rem;
+            font-weight: 600;
+            font-family: inherit;
+            border-radius: 12px;
+            border: none;
+            cursor: pointer;
+            transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+        }
+
+        .btn:active {
+            transform: scale(0.96);
+        }
+
+        .btn.primary {
+            background-color: var(--primary-color);
+            color: #0f2027;
+            box-shadow: 0 4px 15px rgba(46, 204, 113, 0.3);
+        }
+
+        .btn.primary:hover {
+            background-color: var(--primary-hover);
+            box-shadow: 0 6px 20px rgba(46, 204, 113, 0.4);
+            transform: translateY(-2px);
+        }
+
+        .btn.secondary {
+            background-color: rgba(255, 255, 255, 0.1);
+            color: white;
+            border: 1px solid rgba(255, 255, 255, 0.2);
+        }
+
+        .btn.secondary:hover {
+            background-color: rgba(255, 255, 255, 0.2);
+            transform: translateY(-2px);
+        }
+
+        /* SVG icon styling within buttons */
+        .btn svg {
+            width: 18px;
+            height: 18px;
+            fill: currentColor;
         }
     </style>
 </head>
 <body>
     <div class="container">
-        <h1>Crocodile Facts</h1>
-        <button id="factButton">Show Random Fact</button>
-        <div id="factDisplay" class="fact-display"></div>
-        <button id="shareButton">Share on X</button>
         <div class="icons">
-            <!-- Placeholder for crocodile icons/images -->
-            <img src="crocodile-icon.png" alt="Crocodile Icon" class="icon">
+            <img src="crocodile-icon.png" alt="Crocodile Mascot" class="icon" id="mascotIcon">
+        </div>
+        <h1>Crocodile Facts</h1>
+        
+        <div class="fact-card">
+            <div id="factDisplay" class="fact-display">
+                Welcome! Click the button below to learn a fascinating fact about crocodiles!
+            </div>
+        </div>
+        
+        <div class="buttons">
+            <button id="factButton" class="btn primary">
+                <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+                    <path d="M12 2v20M17 12l-5 5-5-5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                </svg>
+                Next Fact
+            </button>
+            <button id="shareButton" class="btn secondary">
+                <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+                    <path d="M18 8a3 3 0 1 0 0-6 3 3 0 0 0 0 6ZM6 15a3 3 0 1 0 0-6 3 3 0 0 0 0 6ZM18 22a3 3 0 1 0 0-6 3 3 0 0 0 0 6Z"/>
+                    <path d="m8.59 13.51 6.83 3.98M15.41 6.51 8.59 10.49" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                </svg>
+                Share
+            </button>
         </div>
     </div>
+
     <script>
         const facts = [
-            "Crocodiles have been around for about 200 million years, making them one of the oldest living species.",
-            "They can hold their breath underwater for up to an hour.",
-            "Crocodiles have a powerful bite, with some species having a bite force of over 3,000 pounds per square inch.",
-            "They can replace each of their 80 teeth up to 50 times in their lifetime.",
-            "Crocodiles are excellent swimmers and can reach speeds of up to 20 miles per hour in the water.",
-            "They have a special valve in their throat that allows them to open their mouths underwater without drowning.",
-            "Crocodiles can live up to 70 years in the wild.",
-            "They have a unique way of cooling down by opening their mouths, which is known as 'mouth gaping.'",
-            "Crocodiles communicate with each other through vocalizations, including growls, hisses, and roars.",
-            "They have a highly developed sense of smell, which helps them locate prey.",
-            "Crocodiles are known to use tools, such as sticks, to lure birds during nesting season.",
-            "They have a four-chambered heart, similar to birds and mammals, which is unique among reptiles.",
-            "Crocodiles can leap out of the water to catch prey, using their powerful tails to propel themselves.",
-            "They have a protective, armored skin made up of bony plates called osteoderms or scutes.",
-            "Crocodiles are found in tropical regions of Africa, Asia, the Americas, and Australia."
+            "Crocodiles have been around for about 200 million years, surviving the mass extinction that killed the dinosaurs.",
+            "They can hold their breath underwater for up to an hour by slowing their heart rate.",
+            "Crocodiles have the strongest bite force in the animal kingdom, with some species exceeding 3,000 psi.",
+            "They replace each of their 80 teeth up to 50 times over their lifespan.",
+            "Crocodiles are surprisingly fast, reaching speeds up to 20 mph in short bursts.",
+            "A special palatal valve at the back of their throat lets them open their mouths underwater without drowning.",
+            "In the wild, some crocodile species can live up to 70 years or more.",
+            "They cool down by 'mouth gaping', essentially panting like a dog to release heat.",
+            "Despite their tough exterior, crocodiles are very vocal and communicate via growls, hisses, and deep roars.",
+            "They possess an incredible sense of smell, allowing them to detect prey or carcasses from long distances.",
+            "Some crocodiles have been observed using sticks to lure birds looking for nesting materials.",
+            "Unlike other reptiles, crocodiles have a four-chambered heart, making their circulatory system highly efficient.",
+            "They use their powerful tails to propel themselves out of the water to catch overhanging prey.",
+            "Their back is covered with osteoderms—bony plates that act like built-in armor.",
+            "Crocodiles shed tears when they eat. These 'crocodile tears' are a physiological response, not sadness!"
         ];
 
-        document.getElementById('factButton').addEventListener('click', () => {
-            const randomIndex = Math.floor(Math.random() * facts.length);
-            const factDisplay = document.getElementById('factDisplay');
-            factDisplay.style.opacity = 0;
+        let currentFactIndex = -1;
+
+        const factDisplay = document.getElementById('factDisplay');
+        const factButton = document.getElementById('factButton');
+        const shareButton = document.getElementById('shareButton');
+        const mascotIcon = document.getElementById('mascotIcon');
+
+        factButton.addEventListener('click', () => {
+            // Pick a random fact that isn't the currently displayed one
+            let randomIndex;
+            do {
+                randomIndex = Math.floor(Math.random() * facts.length);
+            } while (randomIndex === currentFactIndex && facts.length > 1);
+            
+            currentFactIndex = randomIndex;
+            
+            // Animation sequence
+            factDisplay.classList.add('fade-out');
+            
+            // Add a little bounce to the mascot
+            mascotIcon.style.transform = 'scale(0.9)';
+            setTimeout(() => {
+                 mascotIcon.style.transform = '';
+            }, 150);
+            
             setTimeout(() => {
                 factDisplay.textContent = facts[randomIndex];
-                factDisplay.style.opacity = 1;
-            }, 300);
+                factDisplay.classList.remove('fade-out');
+            }, 400); // Wait for the fade-out CSS transition
         });
 
-        document.getElementById('shareButton').addEventListener('click', () => {
+        shareButton.addEventListener('click', async () => {
+            const factText = factDisplay.textContent !== "Welcome! Click the button below to learn a fascinating fact about crocodiles!" 
+                             ? factDisplay.textContent 
+                             : "Check out this awesome Crocodile Facts app!";
+            
             if (navigator.share) {
-                navigator.share({
-                    title: 'Crocodile Fact',
-                    text: document.getElementById('factDisplay').textContent,
-                    url: window.location.href
-                }).catch(console.error);
+                try {
+                    await navigator.share({
+                        title: 'Crocodile Fact',
+                        text: factText,
+                        url: window.location.href
+                    });
+                } catch (error) {
+                    console.log('Error sharing:', error);
+                }
             } else {
-                alert('Sharing is not supported on this browser.');
+                // Fallback for browsers that don't support Web Share API
+                navigator.clipboard.writeText(`${factText} - Read more at ${window.location.href}`);
+                alert('Fact copied to clipboard!');
             }
         });
     </script>
