@@ -1,30 +1,35 @@
-# Crocodile Facts App 🐊
+# Crocodile Facts
 
-Welcome to the **Crocodile Facts** application! This is a simple, beautifully designed single-page web app built to share fascinating, randomized facts about crocodiles with a premium user interface.
+**Live Demo:** [https://crocfact.vercel.app/](https://crocfact.vercel.app/)
 
-## 🌟 Features
-- **Randomized Fact Generator**: Learn something new about crocodiles with every click.
-- **Modern Glassmorphism UI**: A stunning frosted glass card effect layered over a dynamic, animated emerald background gradient.
-- **Micro-animations**: Smooth fade-in/fade-out transitions and fun button hover/active states.
-- **Web Share API Integration**: Easily share cool facts directly to your social media or copy them to your clipboard.
-- **100% Vanilla Tech Stack**: No heavy frameworks or build steps required.
+## Overview
+Crocodile Facts is an interactive, single-page web application designed to present randomized, educational facts about crocodiles. The application features a modern, premium user interface utilizing a glassmorphism design language, dynamic CSS gradients, and a responsive layout.
 
-## 🛠️ Technologies Used
-- **HTML5**: Semantic structure and Open Graph tags for rich link previews.
-- **CSS3**: Custom properties (variables), CSS Grid/Flexbox, Keyframe animations, and Glassmorphism effects.
-- **JavaScript (Vanilla)**: DOM manipulation, random fact logic, and Web Share API.
-- **Google Fonts**: Uses the [Outfit](https://fonts.google.com/specimen/Outfit) font family for sleek typography.
+![Preview](preview.png)
 
-## 🚀 How to Run
-Since this is a simple static HTML file, running it is incredibly easy:
-1. Clone or download this repository.
-2. Ensure you have the `crocodile-icon.png` image in the same directory as `index.html`.
-3. Simply double-click the `index.html` file to open it in your default web browser.
+## Features
+- **Randomized Content Delivery**: Dynamically cycles through a dataset of facts, ensuring varied content delivery per user interaction.
+- **Modern User Interface**: Implements a glassmorphism architectural style layered over an animated, CSS-driven emerald background gradient.
+- **Micro-interactions**: Integrates CSS transition and keyframe animations for polished component states and view changes.
+- **Web Share API Integration**: Utilizes native device sharing capabilities, enabling users to export content directly to social platforms or the system clipboard.
+- **Zero-Dependency Architecture**: Built entirely with vanilla web technologies, requiring no build steps or external JavaScript libraries.
 
-No servers, no `npm install`, just pure web code!
+## Technical Stack
+- **HTML5**: Semantic markup structuring and Open Graph meta tags for optimized link previews.
+- **CSS3**: Advanced styling including CSS Variables, Grid/Flexbox layouts, backdrop filters, and custom animations.
+- **JavaScript (ES6+)**: Vanilla DOM manipulation, event handling, and integration with the modern Web Share API.
+- **Typography**: Integrates the [Outfit](https://fonts.google.com/specimen/Outfit) font family for optimal readability and a modern aesthetic.
 
-## 📸 Preview
-*(Feel free to add a screenshot here if you upload this to GitHub!)*
+## Local Installation
 
----
-*Built as a fun 1st project from YouTube!*
+To run this project locally, follow these steps:
+
+1. Clone this repository:
+   ```bash
+   git clone <repository-url>
+   ```
+2. Navigate to the project directory:
+   ```bash
+   cd crocfact
+   ```
+3. Open `index.html` in your preferred modern web browser. No server environment or package installation is required.
